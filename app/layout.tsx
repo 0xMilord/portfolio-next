@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
-const plexSans = IBM_Plex_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plex",
+  variable: "--font-sans",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Minimal Blue Portfolio",
-  description: "A minimalistic, Notion-inspired portfolio with calming animations.",
+  title: "Portfolio - Next.js Portfolio",
+  description: "A modern portfolio built with Next.js, featuring a clean design and smooth animations.",
   openGraph: {
-    title: "Minimal Blue Portfolio",
-    description: "A minimalistic, Notion-inspired portfolio with calming animations.",
+    title: "Portfolio - Next.js Portfolio",
+    description: "A modern portfolio built with Next.js, featuring a clean design and smooth animations.",
     type: "website",
   },
 };
@@ -24,8 +29,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={plexSans.variable}>
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geist.variable} ${geistMono.variable} antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

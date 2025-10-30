@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -65,78 +67,125 @@ const experiences = [
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <Header />
+      <main className="container max-w-6xl mx-auto px-4 py-8 md:py-12">
       <motion.section
-        className="glass-panel"
+        id="about"
+        className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-md mb-12 md:mb-20"
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <motion.span className="tagline" variants={fadeUp} initial="hidden" animate="visible">
+        <motion.span 
+          className="text-xs uppercase tracking-wider text-muted-foreground mb-4 block"
+          variants={fadeUp} 
+          initial="hidden" 
+          animate="visible"
+        >
           Portfolio 2024
         </motion.span>
-        <motion.h1 variants={fadeUp} initial="hidden" animate="visible" custom={1}>
+        <motion.h1 
+          className="text-3xl md:text-5xl font-semibold mb-4"
+          variants={fadeUp} 
+          initial="hidden" 
+          animate="visible" 
+          custom={1}
+        >
           Designing calm, focused experiences for ambitious teams.
         </motion.h1>
-        <motion.p variants={fadeUp} initial="hidden" animate="visible" custom={2}>
+        <motion.p 
+          className="text-muted-foreground text-lg mb-4"
+          variants={fadeUp} 
+          initial="hidden" 
+          animate="visible" 
+          custom={2}
+        >
           I combine systems thinking with motion design to transform complex products into
           delightful journeys. Currently shaping the future of workspaces at Lumen Studio.
         </motion.p>
         <motion.div
-          className="badge"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-accent-foreground text-sm font-medium"
           variants={fadeUp}
           initial="hidden"
           animate="visible"
           custom={3}
         >
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
           Available for select collaborations
         </motion.div>
       </motion.section>
 
-      <motion.section variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
-        <motion.h2 variants={fadeUp}>Experience</motion.h2>
-        <motion.div className="timeline" variants={staggerContainer}>
+      <motion.section 
+        id="experience"
+        variants={staggerContainer} 
+        initial="hidden" 
+        whileInView="visible" 
+        viewport={{ once: true, margin: "-100px" }}
+        className="mb-12 md:mb-20"
+      >
+        <motion.h2 className="text-2xl md:text-4xl font-semibold mb-8" variants={fadeUp}>Experience</motion.h2>
+        <motion.div className="relative pl-6 border-l-2 border-border" variants={staggerContainer}>
           {experiences.map((experience, index) => (
-            <motion.article className="timeline-item" key={experience.role} variants={fadeUp} custom={index + 1}>
-              <h3 style={{ fontSize: "1.15rem", fontWeight: 600 }}>{experience.role}</h3>
-              <p style={{ color: "var(--color-foreground)", fontWeight: 500, marginBottom: "0.35rem" }}>
+            <motion.article 
+              className="relative pl-6 mb-8 last:mb-0" 
+              key={experience.role} 
+              variants={fadeUp} 
+              custom={index + 1}
+            >
+              <div className="absolute -left-[9px] top-2 w-4 h-4 rounded-full border-2 border-background bg-primary shadow-sm"></div>
+              <h3 className="text-lg font-semibold mb-1">{experience.role}</h3>
+              <p className="font-medium mb-2">
                 {experience.company} · {experience.time}
               </p>
-              <p>{experience.summary}</p>
+              <p className="text-muted-foreground">{experience.summary}</p>
             </motion.article>
           ))}
         </motion.div>
       </motion.section>
 
-      <motion.section variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
-        <motion.h2 variants={fadeUp}>Selected Projects</motion.h2>
-        <motion.div className="grid grid--two" variants={staggerContainer}>
+      <motion.section 
+        id="projects"
+        variants={staggerContainer} 
+        initial="hidden" 
+        whileInView="visible" 
+        viewport={{ once: true, margin: "-100px" }}
+        className="mb-12 md:mb-20"
+      >
+        <motion.h2 className="text-2xl md:text-4xl font-semibold mb-8" variants={fadeUp}>Selected Projects</motion.h2>
+        <motion.div className="grid grid-cols-1 md:grid-cols-2 gap-6" variants={staggerContainer}>
           {projects.map((project, index) => (
-            <motion.article className="project-card" key={project.title} variants={fadeUp} custom={index + 1}>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
+            <motion.article 
+              className="group relative rounded-2xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" 
+              key={project.title} 
+              variants={fadeUp} 
+              custom={index + 1}
+            >
+              <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
+              <p className="text-muted-foreground">{project.description}</p>
             </motion.article>
           ))}
         </motion.div>
       </motion.section>
 
       <motion.section
-        className="glass-panel"
+        id="contact"
+        className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-md"
         initial={{ opacity: 0, scale: 0.96, y: 40 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         viewport={{ once: true, margin: "-80px" }}
       >
-        <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible">
+        <motion.h2 className="text-2xl md:text-4xl font-semibold mb-4" variants={fadeUp} initial="hidden" whileInView="visible">
           Let&apos;s collaborate
         </motion.h2>
-        <motion.p variants={fadeUp} initial="hidden" whileInView="visible" custom={1}>
+        <motion.p className="text-muted-foreground text-lg mb-6" variants={fadeUp} initial="hidden" whileInView="visible" custom={1}>
           Share a challenge, ask a question, or say hello. I&apos;m always eager to explore ideas that
           balance clarity, purpose, and a hint of magic.
         </motion.p>
         <motion.a
-          href="mailto:hello@minimalblue.design"
-          className="button"
+          href="mailto:hello@example.com"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border bg-primary text-primary-foreground font-medium hover:shadow-md transition-all hover:-translate-y-1"
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
@@ -145,8 +194,8 @@ export default function Home() {
           Start a conversation
         </motion.a>
       </motion.section>
-
-      <footer>© {new Date().getFullYear()} Minimal Blue Portfolio. Crafted with calm energy.</footer>
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
