@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { ThemeToggle } from "./theme-toggle"
+import { Button } from "@/components/ui/button"
 
 const navItems = [
   { href: "#about", label: "About" },
@@ -20,20 +21,25 @@ export function Header() {
       transition={{ duration: 0.3, ease: "easeOut" }}
     >
       <nav className="container flex h-14 max-w-screen-2xl items-center justify-between px-4">
-        <Link href="/" className="text-lg font-semibold">
-          Portfolio
-        </Link>
+        <Button
+          asChild
+          variant="ghost"
+          className="text-lg font-semibold"
+        >
+          <Link href="/">Portfolio</Link>
+        </Button>
         
-        <div className="flex items-center gap-6">
-          <ul className="hidden items-center gap-6 md:flex">
+        <div className="flex items-center gap-2">
+          <ul className="hidden items-center gap-2 md:flex">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
                 >
-                  {item.label}
-                </Link>
+                  <Link href={item.href}>{item.label}</Link>
+                </Button>
               </li>
             ))}
           </ul>

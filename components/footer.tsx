@@ -2,6 +2,7 @@
 
 import { ThemeToggle } from "./theme-toggle"
 import { Github, Linkedin, Mail } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 export function Footer() {
   return (
@@ -10,32 +11,48 @@ export function Footer() {
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Portfolio. Built with Next.js and Tailwind CSS.
         </p>
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+        <div className="flex items-center gap-2">
+          <Button
+            asChild
+            variant="ghost"
+            size="icon-sm"
             aria-label="GitHub"
+            title="GitHub"
           >
-            <Github className="h-5 w-5" />
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github className="h-5 w-5" />
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            size="icon-sm"
             aria-label="LinkedIn"
+            title="LinkedIn"
           >
-            <Linkedin className="h-5 w-5" />
-          </a>
-          <a
-            href="mailto:hello@example.com"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            size="icon-sm"
             aria-label="Email"
+            title="Email"
           >
-            <Mail className="h-5 w-5" />
-          </a>
+            <a href="mailto:hello@example.com">
+              <Mail className="h-5 w-5" />
+            </a>
+          </Button>
           <ThemeToggle />
         </div>
       </div>
