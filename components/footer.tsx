@@ -23,6 +23,7 @@ export function Footer() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
+              title="GitHub"
             >
               <Github className="h-5 w-5" />
             </a>
@@ -38,6 +39,7 @@ export function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
+              title="LinkedIn"
             >
               <Linkedin className="h-5 w-5" />
             </a>
@@ -49,7 +51,7 @@ export function Footer() {
             aria-label="Email"
             title="Email"
           >
-            <a href="mailto:hello@example.com">
+            <a href="mailto:hello@example.com" title="Email">
               <Mail className="h-5 w-5" />
             </a>
           </Button>
